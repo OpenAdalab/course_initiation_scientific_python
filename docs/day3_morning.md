@@ -324,6 +324,13 @@ For each test function:
     3. Assert results (pass/fail)
     4. Teardown (cleanup resources)
 ```
+??? tip "the assert statement"
+    Python’s assert statement allows you to write sanity checks in your code. These checks are known as assertions, and you can use them to test if certain assumptions remain true while you’re developing your code. If any of your assertions turn false, it indicates a bug by raising an AssertionError.   
+    ```python
+    # This will raise an AssertionError
+    number = -42
+    assert number > 0, f"number greater than 0 expected, got: {number}"
+    ```
 
 Basic test structure:
 
