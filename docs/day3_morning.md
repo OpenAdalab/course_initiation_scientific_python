@@ -57,6 +57,11 @@ ZeroDivisionError: float division by zero
 
 ### Try/Except Blocks for Robust Pipelines
 
+A `try`/`except` block lets your program react to an error instead of crashing. Python first runs the code inside the `try` block: 
+
+- if an exception is raised during that execution, it immediately stops that block and jumps to the matching `except` block instead of propagating the error up and halting the program
+- If no exception occurs, the `except` block is simply skipped. This is especially useful in scientific pipelines where you want to handle predictable failure cases (a missing file, a malformed dataset) gracefully, while still letting the program continue or report a clear message rather than stopping abruptly.
+
 ```python
 import numpy as np
 import pandas as pd
@@ -122,7 +127,7 @@ print(calculate_invariant_mass("50", 45, 49.5, 44.8))  # Wrong type
 
 ### The `finally` Clause
 
-`finally` runs regardless of whether an exception occurred - useful for cleanup:
+`finally` runs regardless of whether an exception occurred - useful for cleanup. It executes after the `try` block and any matching `except` block, whether the code succeeded, failed, or even if the exception was never caught - so it's the right place for actions that must always happen, like closing a file or releasing a resource. In practice, prefer a `with` statement (context manager) over a manual `finally` for cleanup when possible, as it handles this automatically and is less error-prone:
 
 ```python
 def process_data_file(filepath):
@@ -154,7 +159,7 @@ def process_data_file_better(filepath):
         return None
 ```
 
-### Validating Input Data
+### Exemple : A function to validate input data
 
 ```python
 import numpy as np
@@ -216,15 +221,15 @@ except ValueError as e:
             self.event_id = event_id
             self.message = message
             super().__init__(f"Event {event_id}: {message}")
-
+    
     class EfficiencyMapError(AnalysisError):
         """Raised when efficiency map is invalid."""
         pass
-
+    
     class PhysicsConstraintError(AnalysisError):
         """Raised when physics constraints are violated."""
         pass
-
+    
     # Usage
     def process_event(event):
         """Process a single event with custom exceptions."""
@@ -233,15 +238,15 @@ except ValueError as e:
                 event['event_id'],
                 f"Need 2 muons, found {event['n_muons']}"
             )
-
+    
         mass = calculate_invariant_mass(event)
         if mass > 1000:  # GeV
             raise PhysicsConstraintError(
                 f"Unphysical mass: {mass:.1f} GeV"
             )
-
+    
         return mass
-
+    
     # Handle specific exceptions
     try:
         result = process_event({'event_id': 123, 'n_muons': 1})
