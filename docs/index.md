@@ -10,7 +10,7 @@
 # Introduction to scientific programming in python
 
 Welcome learners !  
-Here you will find my course material for data science, machine learning as well as many additional resources.  
+Here you will find my course material for this introduction to python
 
 <br/>
 
@@ -30,4 +30,4 @@ Don't hesitate to use them :)
 
 This course is distributed under a Creative Commons [CC-BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en) license, please respect these distribution conditions (Attribution of the author, non commercial use and sharing under the same conditions)
 
-**[Nicolas Rochet](https://www.linkedin.com/in/nicolas-rochet-phd-a3115322/) - 2025**  
+**[Nicolas Rochet](https://www.linkedin.com/in/nicolas-rochet-phd-a3115322/) - 2026*  

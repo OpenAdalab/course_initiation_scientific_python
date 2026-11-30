@@ -239,6 +239,18 @@ Python actually uses both compilation and interpretation:
 
 Python compiles your code to **bytecode** (intermediate representation), then the Python Virtual Machine (PVM) interprets this bytecode.
 
+??? info "Working Around Python's Slowness for Scientific Computing"
+    Because Python is interpreted, pure-Python loops over large scientific datasets (millions of points, large grids, particle collections...) can be orders of magnitude slower than compiled code. Several strategies exist to overcome this, often used together:
+
+    - **Vectorization with NumPy/SciPy**: push loops down into pre-compiled C code by operating on whole arrays at once (`arr * 2` instead of looping element by element). This is almost always the first and simplest optimization to try.
+    - **[Cython](https://cython.org/)**: compiles an extended, typed version of Python to C, then to machine code. You annotate variable types and Python becomes close to C performance, while staying mostly readable. Very popular in scientific libraries (e.g. part of SciPy, scikit-learn, pandas are written in Cython).
+    - **[Numba](https://numba.pydata.org/)**: a Just-In-Time (JIT) compiler that translates annotated Python functions (`@njit` decorator) to optimized machine code at runtime, with minimal code changes and no separate compilation step.
+    - **C/C++/Fortran extensions**: write the performance-critical part in a compiled language and call it from Python (via `ctypes`, `cffi`, `f2py`, or pybind11). This is what "Python as a glue language" means in practice.
+    - **Parallelization & distributed computing**: use multiple cores or machines with `multiprocessing`, `joblib`, `Dask`, or `mpi4py` when the workload can be split into independent tasks.
+    - **GPU acceleration**: libraries like `CuPy` or `JAX` offload array computations to the GPU, offering massive speedups for suitable numerical workloads.
+
+    **Rule of thumb:** profile first (`cProfile`, `line_profiler`) to find the actual bottleneck, then reach for vectorization before Cython/Numba, and reach for Cython/Numba before rewriting everything in C.
+
 ### Typology of Programming Languages
 
 Programming languages can be classified in several ways:
@@ -523,7 +535,7 @@ Jupyter notebooks (a key composant of this project) is **web application** that 
 
 ### Exercise 1.1 (20 min)
 
-📓 **Open the companion notebook:** [day1_morning_exercises](ipynbhttps://github.com/OpenAdalab/course_initiation_scientific_python/blob/main/notebooks/day1_morning_exercises.ipynb)
+📓 **Open the companion notebook:** [day1_morning_exercises](https://github.com/OpenAdalab/course_initiation_scientific_python/blob/main/notebooks/day1_morning_exercises.ipynb)
 
 | Level | Task |
 |-------|------|
@@ -535,6 +547,79 @@ Jupyter notebooks (a key composant of this project) is **web application** that 
 ## 3. Python Syntax and Basic Operations (1 hour)
 
 This section covers variables, data types, and operators. **All examples and exercises are in the notebook.**
+
+### Programming Basics
+
+If you're completely new to programming, here are the four core concepts you'll use constantly in Python.
+
+#### Variables and Assignment
+
+A **variable** is a name that refers to a value stored in memory. You create one with the `=` (assignment) operator:
+
+```python
+particle_energy = 91.2   # assign the value 91.2 to the name "particle_energy"
+particle_name = "muon"   # assign a text value
+```
+
+The `=` sign does **not** mean "equals" like in math — it means "store the value on the right into the name on the left". You can reassign a variable at any time:
+
+```python
+counter = 0
+counter = counter + 1    # counter now holds 1
+```
+
+#### Variable Types
+
+Every value in Python has a **type**, which determines what you can do with it:
+
+```python
+n_particles = 42         # int (whole number)
+energy = 91.2            # float (decimal number)
+name = "electron"        # str (text)
+is_valid = True          # bool (True/False)
+```
+
+??? info "Checking a variable's type"
+    Use the built-in `type()` function to inspect any variable:
+    ```python
+    type(energy)   # <class 'float'>
+    ```
+
+#### Conditional Instructions (`if`)
+
+Conditionals let your program make decisions and run different code depending on a condition:
+
+```python
+energy = 85.0
+
+if energy > 100:
+    print("High energy")
+elif energy > 50:
+    print("Medium energy")
+else:
+    print("Low energy")
+```
+
+- `if` checks a condition; if it's `True`, its block runs
+- `elif` ("else if") checks another condition if the previous ones were `False`
+- `else` runs when none of the above conditions were `True`
+- Indentation (4 spaces) defines which code belongs to each block — this is mandatory in Python!
+
+#### The `for` Loop
+
+A **loop** repeats a block of code multiple times, which avoids duplicating code:
+
+```python
+energies = [10.5, 23.1, 15.8]
+
+for energy in energies:
+    print(energy)
+```
+
+This reads as: "for each `energy` in the list `energies`, run the indented block". The `for` loop is the most common way to process collections of data in Python.
+
+!!! tip "Practice these first"
+    These four concepts (variables, types, `if`, `for`) are the foundation for everything else in this course. If any of them feel unclear, try them out in the notebook before moving on!
 
 ### Key Concepts
 - **Variables**: Use descriptive names (`particle_energy`, not `x`)
@@ -662,19 +747,6 @@ Key elements:
 ---
 
 ## Summary
-
-### Python Data Types
-
-| Type | Description | Example |
-|------|-------------|---------|
-| `int` | Integer numbers | `n_particles = 42` |
-| `float` | Decimal numbers | `energy = 91.2` |
-| `complex` | Complex numbers | `z = 3 + 4j` |
-| `str` | Text strings | `name = "electron"` |
-| `bool` | Boolean values | `is_valid = True` |
-| `list` | Ordered, mutable collection | `[1, 2, 3]` |
-| `tuple` | Ordered, immutable collection | `(x, y, z)` |
-| `dict` | Key-value pairs | `{"mass": 0.511, "charge": -1}` |
 
 ### Basic Arithmetic Operations
 
