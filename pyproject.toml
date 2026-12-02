@@ -1,0 +1,15 @@
+[project]
+name = "initiation-python-scientifique"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+docs = [
+    "mkdocs",
+    "mkdocs-material",
+    "mkdocs-exclude",
+    "pymdown-extensions",
+    "python-markdown-math",
+    "nbconvert",
+]
