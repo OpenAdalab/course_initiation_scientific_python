@@ -41,24 +41,24 @@ data[mask] = 0  # Set all values > 10 to 0
     ### np.meshgrid for 2D Parameter Scans
 
     `meshgrid` creates coordinate matrices from coordinate vectors - essential for 2D calculations:
-
+    
     ```python
     # Create 2D grid for detector simulation
     x = np.linspace(-2, 2, 5)   # x positions
     y = np.linspace(-1, 1, 3)   # y positions
-
+    
     X, Y = np.meshgrid(x, y)
     print("X grid:\n", X)
     print("Y grid:\n", Y)
-
+    
     # Calculate distance from origin at each point
     R = np.sqrt(X**2 + Y**2)
     print("Distance from origin:\n", R)
-
+    
     # Example: 2D Gaussian for detector response
     def gaussian_2d(X, Y, x0, y0, sigma):
         return np.exp(-((X-x0)**2 + (Y-y0)**2) / (2*sigma**2))
-
+    
     response = gaussian_2d(X, Y, 0, 0, 1.0)
     ```
 
@@ -360,7 +360,7 @@ triggered = merged[merged['trigger'] == True]
     # run
     # 1         41.95   52.10
     # 2         61.30   49.35
-
+    
     # Multiple aggregation functions
     pivot_multi = pd.pivot_table(
         df,
@@ -378,11 +378,11 @@ triggered = merged[merged['trigger'] == True]
     # Create MultiIndex DataFrame
     df_multi = df.set_index(['run', 'detector'])
     print(df_multi)
-
+    
     # Access data at different levels
     print(df_multi.loc[1])              # All data from run 1
     print(df_multi.loc[(1, 'barrel')])  # Run 1, barrel only
-
+    
     # Cross-section selection with xs
     print(df_multi.xs('barrel', level='detector'))  # All barrel data
     ```
@@ -394,7 +394,7 @@ triggered = merged[merged['trigger'] == True]
     # Convert string columns to categorical
     df['detector'] = df['detector'].astype('category')
     df['particle_type'] = df['particle_type'].astype('category')
-
+    
     # Can reduce memory usage by 90%+ for string columns
     print(df.memory_usage(deep=True))
     ```
@@ -410,7 +410,7 @@ triggered = merged[merged['trigger'] == True]
 
 ---
 
-## 3. Visualization with Matplotlib and Seaborn (1h)
+## 3. Visualization with [Matplotlib](https://matplotlib.org/stable/) and [Seaborn](https://seaborn.pydata.org/) (1h)
 
 ### Matplotlib Architecture
 
@@ -601,7 +601,9 @@ g = sns.jointplot(data=df, x='pt', y='energy', hue='particle',
 plt.show()
 ```
 
-### Publication-Quality Plots
+### Publication-Quality Plots 
+
+You can customize lot of parameters of your canvas by playing with [rcParams](https://matplotlib.org/stable/users/explain/configuration.html) module
 
 ```python
 # Custom style for publications
