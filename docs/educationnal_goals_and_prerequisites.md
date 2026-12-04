@@ -2,13 +2,6 @@
  <meta name="date_creation" content="mercerdi, 19. janvier 2025">
  <meta name="date_modification" content="mercerdi, 19. janvier 2025">
 
-
-
- <meta node_id= " ">
- <meta parent_nodes= ''{}''>
- <meta children_nodes= ''{}'' >
-
-
 # Educational goals  :
 
 ???+ success "Main objectives of skills to acquire :"

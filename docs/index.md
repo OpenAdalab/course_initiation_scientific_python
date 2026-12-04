@@ -1,11 +1,6 @@
 <meta name="auteur" content="Nicolas Rochet">
- <meta name="date_creation" content="vendredi, 02. octobre 2020">
- <meta name="date_modification" content="monday, 05. sept 2022">
-
-
- <meta node_id= " ">
- <meta parent_nodes= ''{}''>
- <meta children_nodes= ''{}'' >
+<meta name="date_creation" content="vendredi, 02. octobre 2020">
+<meta name="date_modification" content="monday, 05. sept 2022">
 
 # Introduction to scientific programming in python
 

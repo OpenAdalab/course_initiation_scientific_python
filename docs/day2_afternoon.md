@@ -88,20 +88,42 @@ def apply_cut(data, threshold=20.0, variable='pt'):
     """Apply a minimum threshold cut."""
     return data[data[variable] > threshold]
 
+# Example DataFrame used below
+import pandas as pd
+
+df = pd.DataFrame({
+    'pt': [15.0, 25.0, 60.0, 30.0],
+    'energy': [50.0, 80.0, 120.0, 45.0]
+})
+
 # Can use default or override
 filtered1 = apply_cut(df)  # threshold=20.0, variable='pt'
 filtered2 = apply_cut(df, threshold=50.0)  # Override threshold
 filtered3 = apply_cut(df, variable='energy')  # Override variable
 
-# *args and **kwargs for flexible functions
-def calculate_total_energy(*particles):
-    """Sum energies from arbitrary number of particles."""
-    return sum(p['energy'] for p in particles)
+# *args: collect any number of positional arguments into a tuple
+def sum_values(*values):
+    """Sum an arbitrary number of numeric values."""
+    return sum(values)
 
+sum_values(10.0, 20.0)         # 30.0 (2 arguments)
+sum_values(10.0, 20.0, 30.0)   # 60.0 (3 arguments)
+
+# Practical exemple: energies passed one by one, regardless of how many
+def calculate_total_energy(*energies):
+    """Sum an arbitrary number of particle energies (GeV)."""
+    return sum(energies)
+
+calculate_total_energy(50.0, 45.0)        # two particles
+calculate_total_energy(50.0, 45.0, 30.0)  # three particles
+
+# **kwargs: collect any number of keyword arguments into a dict
 def configure_analysis(**options):
-    """Configure analysis with arbitrary options."""
+    """Configure analysis with arbitrary named options."""
     for key, value in options.items():
         print(f"Setting {key} = {value}")
+
+configure_analysis(pt_min=20.0, eta_max=2.4, trigger='HLT_mu24')
 ```
 
 ### Return Values
@@ -418,6 +440,36 @@ This pattern keeps functions simple and testable, while the class provides a cle
 You can write some kind of code in a python file (```.py```), in order to be automated & debuged more easily !
 
 ### (Optionnal) Advanced exemples : The Particle Class with 4-Momentum
+
+!!! info "The `@property` decorator"
+    `@property` lets you call a method **as if it were an attribute** (no parentheses). It's useful when a value is **computed from other attributes** rather than stored directly:
+
+    ```python
+    class Circle:
+        def __init__(self, radius):
+            self.radius = radius
+
+        # Without @property: must call it as a method
+        def area_method(self):
+            return 3.14159 * self.radius ** 2
+
+        # With @property: accessed like a plain attribute
+        @property
+        def area(self):
+            return 3.14159 * self.radius ** 2
+
+    c = Circle(2.0)
+    c.area_method()  # 12.566... (needs parentheses)
+    c.area            # 12.566... (no parentheses, looks like data)
+    ```
+
+    Benefits:
+
+    - **Cleaner syntax**: `particle.pt` reads like data, not a function call
+    - **Always up to date**: the value is recalculated each time it's accessed, so it can never become stale if `px` or `py` change
+    - **No duplicated storage**: you don't need to remember to update `self.pt` every time momentum changes — there's a single source of truth (`px`, `py`, `pz`, `E`)
+
+    In the `Particle` class below, `pt`, `p`, `mass`, `eta` and `phi` are all derived from the 4-momentum (`px`, `py`, `pz`, `E`), so they are implemented as properties instead of being stored and manually kept in sync.
 
 ```python
 import numpy as np
